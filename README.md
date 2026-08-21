@@ -1,82 +1,118 @@
-Python Port Scanner
+\# Python Port Scanner
 
 
 
-A lightweight TCP port scanner built with Python for educational purposes and authorized security testing.
+A lightweight TCP port scanner developed in Python for educational purposes and authorized security testing.
 
 
 
-The project demonstrates TCP socket programming, concurrent scanning, service identification, basic banner grabbing, JSON reporting, and automated testing with Pytest.
+The project focuses on network programming, TCP socket communication, concurrent scanning, service identification, command-line interfaces, JSON reporting, and automated testing.
 
 
 
-Legal Notice: Only scan systems that you own or have explicit permission to test.
+> \*\*Disclaimer:\*\* Only use this tool against systems you own or have explicit authorization to test.
 
 
 
-Features
-
-TCP connect scanning
-
-Concurrent port scanning using ThreadPoolExecutor
-
-Scan individual ports
-
-Scan port ranges
-
-Scan multiple specific ports
-
-Basic service identification
-
-Optional banner grabbing
-
-JSON report export
-
-Configurable connection timeout
-
-Automated tests with Pytest
-
-Colored terminal output
-
-Graceful interruption with Ctrl+C
-
-Technologies
-
-Python
-
-TCP/IP
-
-socket
-
-concurrent.futures
-
-argparse
-
-JSON
-
-Pytest
-
-Colorama
-
-Project Structure
+\---
 
 
 
-Port Scanner/
+\## Features
 
 
+
+\- TCP connect scanning
+
+\- Concurrent port scanning with `ThreadPoolExecutor`
+
+\- Single-port scanning
+
+\- Port-range scanning
+
+\- Multiple port selection
+
+\- Basic service identification
+
+\- Optional banner grabbing
+
+\- JSON result export
+
+\- Configurable timeout
+
+\- Configurable worker count
+
+\- Colored terminal output
+
+\- Graceful interruption with `Ctrl+C`
+
+\- Automated tests with Pytest
+
+
+
+\---
+
+
+
+\## Technologies
+
+
+
+| Technology | Purpose |
+
+|---|---|
+
+| Python | Core implementation |
+
+| `socket` | TCP connections |
+
+| `concurrent.futures` | Concurrent scanning |
+
+| `argparse` | Command-line interface |
+
+| JSON | Scan result export |
+
+| Colorama | Terminal formatting |
+
+| Pytest | Automated testing |
+
+
+
+\---
+
+
+
+\## Project Structure
+
+
+
+```text
+
+port-scanner/
+
+│
 
 ├── port\_scanner.py
 
+│
+
 ├── tests/
 
-│ └── test\_port\_scanner.py
+│   └── test\_port\_scanner.py
+
+│
 
 └── README.md
 
+```
 
 
-Installation
+
+\---
+
+
+
+\## Installation
 
 
 
@@ -84,7 +120,11 @@ Clone the repository:
 
 
 
+```bash
+
 git clone https://github.com/lordfy14/port-scanner.git
+
+```
 
 
 
@@ -92,111 +132,189 @@ Enter the project directory:
 
 
 
+```bash
+
 cd port-scanner
 
+```
 
 
-Install the dependencies:
+
+Install the required dependencies:
 
 
+
+```bash
 
 python -m pip install colorama pytest
 
-
-
-Usage
-
-Basic scan
+```
 
 
 
-Scan the default range of ports (1-1024):
+\---
 
 
+
+\## Usage
+
+
+
+\### Scan the default port range
+
+
+
+```bash
 
 python port\_scanner.py 127.0.0.1
 
+```
 
 
-Scan a specific port
+
+By default, the scanner checks ports `1-1024`.
 
 
+
+\### Scan a specific port
+
+
+
+```bash
 
 python port\_scanner.py 127.0.0.1 -p 8080
 
+```
 
 
-Scan a range
+
+\### Scan a port range
 
 
+
+```bash
 
 python port\_scanner.py 127.0.0.1 -p 1-1024
 
+```
 
 
-Scan multiple ports
+
+\### Scan multiple ports
 
 
+
+```bash
 
 python port\_scanner.py 127.0.0.1 -p 22,80,443,8080
 
+```
 
 
-Change the timeout
+
+\### Change the timeout
 
 
+
+```bash
 
 python port\_scanner.py 127.0.0.1 -p 1-1024 -t 1
 
+```
 
 
-Change the number of workers
+
+\### Change the number of workers
 
 
+
+```bash
 
 python port\_scanner.py 127.0.0.1 -p 1-1024 -w 50
 
+```
 
 
-Enable banner grabbing
+
+\### Enable banner grabbing
 
 
+
+```bash
 
 python port\_scanner.py 127.0.0.1 -p 22,80,8080 -b
 
+```
 
 
-Export results to JSON
+
+\### Export scan results to JSON
 
 
+
+```bash
 
 python port\_scanner.py 127.0.0.1 -p 1-1024 -o scan.json
 
-
-
-Example
+```
 
 
 
-Example scan against a local HTTP server:
+\---
 
 
+
+\## Example
+
+
+
+For a safe local test, start a temporary HTTP server:
+
+
+
+```bash
+
+python -m http.server 8080
+
+```
+
+
+
+Then scan the local service:
+
+
+
+```bash
+
+python port\_scanner.py 127.0.0.1 -p 8080
+
+```
+
+
+
+Example output:
+
+
+
+```text
 
 =============================================
 
-PYTHON PORT SCANNER
+&#x20;            PYTHON PORT SCANNER
+
+=============================================
 
 
 
-Alvo : 127.0.0.1
+Alvo       : 127.0.0.1
 
-IP : 127.0.0.1
+IP         : 127.0.0.1
 
-Portas : 1
+Portas     : 1
 
-Workers : 100
+Workers    : 100
 
-Timeout : 0.5s
+Timeout    : 0.5s
 
 
 
@@ -206,11 +324,11 @@ Iniciando scan...
 
 ┌──────────┬────────────┬──────────────────┐
 
-│ PORT │ STATE │ SERVICE │
+│ PORT     │ STATE      │ SERVICE          │
 
 ├──────────┼────────────┼──────────────────┤
 
-│ 8080 │ OPEN │ unknown │
+│ 8080     │ OPEN       │ unknown          │
 
 └──────────┴────────────┴──────────────────┘
 
@@ -222,65 +340,23 @@ Iniciando scan...
 
 Scan concluído em 0.02 segundos.
 
-
-
-Testing
-
-
-
-The project includes automated tests using Pytest.
+```
 
 
 
-Run the test suite:
+\---
 
 
 
-python -m pytest -v
+\## How It Works
 
 
 
-Current tests cover:
+The scanner attempts to establish TCP connections to the selected ports.
 
 
 
-Single port parsing
-
-Multiple port parsing
-
-Port ranges
-
-Mixed port specifications
-
-Duplicate ports
-
-Invalid port numbers
-
-Empty port input
-
-Detection of an open local port
-
-Detection of a closed local port
-
-
-
-Current test result:
-
-
-
-10 passed
-
-
-
-How It Works
-
-
-
-The scanner uses TCP sockets to attempt connections to the selected ports.
-
-
-
-Open
+\### Open
 
 
 
@@ -288,7 +364,7 @@ A successful TCP connection indicates that a service is accepting connections on
 
 
 
-Closed
+\### Closed
 
 
 
@@ -296,59 +372,127 @@ The connection attempt is rejected, indicating that no service is accepting conn
 
 
 
-Filtered
+\### Filtered / Unreachable
 
 
 
-A timeout or socket error may indicate that traffic is being filtered or that the host is unreachable.
+A timeout or socket error can indicate that traffic is being filtered or that the target is unreachable.
 
 
 
-The scanner uses Python's ThreadPoolExecutor to perform multiple connection attempts concurrently.
+To improve scanning performance, multiple ports can be tested concurrently using Python's `ThreadPoolExecutor`.
 
 
 
-Example Test Environment
+\---
 
 
 
-For local testing, a temporary HTTP server can be started with:
+\## Testing
 
 
 
-python -m http.server 8080
+The project includes automated tests using Pytest.
 
 
 
-Then scan it:
+Run the complete test suite:
 
 
 
-python port\_scanner.py 127.0.0.1 -p 8080
+```bash
+
+python -m pytest -v
+
+```
 
 
 
-Expected result:
+The current test suite covers:
 
 
 
-8080 OPEN unknown
+\- Single port parsing
+
+\- Multiple port parsing
+
+\- Port ranges
+
+\- Mixed port specifications
+
+\- Duplicate ports
+
+\- Invalid port numbers
+
+\- Empty port input
+
+\- Detection of an open local port
+
+\- Detection of a closed local port
 
 
 
-This allows the scanner to be tested without interacting with external systems.
+Current result:
 
 
 
-Limitations
+```text
+
+10 passed
+
+```
 
 
 
-This project is intentionally lightweight and educational.
+\---
 
 
 
-It is not intended to replace professional network security tools such as Nmap.
+\## Security Testing Methodology
+
+
+
+This project was developed as a practical exercise to understand basic network reconnaissance concepts.
+
+
+
+The development process included:
+
+
+
+1\. Implementing TCP socket connections
+
+2\. Adding support for configurable port ranges
+
+3\. Implementing concurrent scanning
+
+4\. Adding service identification
+
+5\. Adding optional banner grabbing
+
+6\. Implementing JSON reporting
+
+7\. Creating automated unit tests
+
+8\. Testing against a locally hosted service
+
+9\. Documenting limitations and responsible use
+
+
+
+\---
+
+
+
+\## Limitations
+
+
+
+This is an educational and lightweight scanner.
+
+
+
+It is \*\*not intended to replace professional network security tools such as Nmap\*\*.
 
 
 
@@ -356,127 +500,203 @@ Current limitations include:
 
 
 
-TCP connect scanning only
+\- TCP connect scanning only
 
-IPv4 only
+\- IPv4 only
 
-No UDP scanning
+\- No UDP scanning
 
-No SYN/half-open scanning
+\- No SYN/half-open scanning
 
-Basic service identification
+\- Basic service identification
 
-Basic banner grabbing
+\- Basic banner grabbing
 
-No operating-system fingerprinting
+\- No operating-system fingerprinting
 
-No advanced service/version detection
+\- No advanced version detection
 
-No stealth or evasion features
+\- No stealth or evasion functionality
 
-Learning Objectives
 
 
+\---
 
-This project was created to practice practical cybersecurity and Python development concepts:
 
 
+\## Future Improvements
 
-TCP/IP networking
 
-Python sockets
 
-Concurrent programming
+Potential improvements include:
 
-Network service discovery
 
-Exception handling
 
-Command-line interfaces
+\- \[ ] Improved service and version detection
 
-JSON data handling
+\- \[ ] IPv6 support
 
-Automated testing
+\- \[ ] UDP scanning
 
-Security tooling development
+\- \[ ] CSV report generation
 
-Future Improvements
+\- \[ ] Progress indicator
 
+\- \[ ] Improved banner detection
 
+\- \[ ] Additional test coverage
 
-Planned improvements may include:
+\- \[ ] Code coverage reporting
 
+\- \[ ] GitHub Actions CI
 
+\- \[ ] Configuration file support
 
-&#x20;Better service/version detection
 
-&#x20;IPv6 support
 
-&#x20;CSV report generation
+\---
 
-&#x20;Progress indicator
 
-&#x20;Improved banner detection
 
-&#x20;Additional automated tests
+\## Learning Objectives
 
-&#x20;Code coverage reporting
 
-&#x20;GitHub Actions CI
 
-&#x20;Configuration file support
+This project was built to practice:
 
-Author
 
 
+\- TCP/IP networking
 
-Carlos
+\- Python socket programming
 
+\- Concurrent programming
 
+\- Network service discovery
 
-Cybersecurity enthusiast focused on:
+\- Exception handling
 
+\- CLI development
 
+\- JSON data handling
 
-Web Application Security
+\- Automated testing
 
-Penetration Testing
+\- Security tool development
 
-Python
 
-Linux
 
-Networking
+\---
 
-Security Research
 
-License
 
+\## Author
 
 
-This project is licensed under the MIT License.
 
+\*\*Carlos\*\*
 
 
-Responsible Use
 
+Cybersecurity-focused developer interested in:
 
 
-This tool is intended for:
 
+\- Web Application Security
 
+\- Penetration Testing
 
-Personal laboratories
+\- Network Security
 
-CTF environments
+\- Python
 
-Educational purposes
+\- Linux
 
-Systems you own
+\- Security Research
 
-Authorized security assessments
+
+
+\---
+
+
+
+\## Responsible Use
+
+
+
+This tool should only be used in environments where you have permission to perform security testing.
+
+
+
+Appropriate environments include:
+
+
+
+\- Personal laboratories
+
+\- CTF environments
+
+\- Local test environments
+
+\- Systems you own
+
+\- Authorized penetration tests
+
+\- Bug bounty programs where scanning is explicitly permitted by the program scope
 
 
 
 Do not scan systems without authorization.
+
+
+
+\---
+
+
+
+\## License
+
+
+
+MIT License
+
+
+
+Copyright (c) 2026 Carlos
+
+
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+
+of this software and associated documentation files, to deal in the Software
+
+without restriction, including without limitation the rights to use, copy,
+
+modify, merge, publish, distribute, sublicense, and/or sell copies of the
+
+Software, and to permit persons to whom the Software is furnished to do so,
+
+subject to the following conditions:
+
+
+
+The above copyright notice and this permission notice shall be included in
+
+all copies or substantial portions of the Software.
+
+
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+
+THE SOFTWARE.
 
